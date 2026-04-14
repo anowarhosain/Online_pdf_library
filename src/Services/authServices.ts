@@ -14,12 +14,15 @@ export const AuthService = {
            { isAuthorize: false } as CustomAxiosRequestConfig
         ); 
     },
+<<<<<<< HEAD
     Verify: async (data: any): Promise<any> => {
         
         return axiosInstance.post('Users/verify-user', data,
            { isAuthorize: false } as CustomAxiosRequestConfig
         ); 
     },
+=======
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
     RefreshToken: () => {
         return axiosInstance.post('Users/refresh',
             {

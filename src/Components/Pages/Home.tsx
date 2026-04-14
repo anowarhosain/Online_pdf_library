@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { NavLink } from "react-router-dom";
 
 export const Home = () => {
@@ -91,3 +92,16 @@ export const Home = () => {
     </div>
   );
 };
+=======
+export const Home = () => {
+
+    return (
+        <div className="d-flex justify-content-center align-items-center vh-100" >
+            <h1>PDF Library</h1>
+        </div>
+    );
+
+
+
+}
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0

@@ -13,7 +13,11 @@ export const PublisherForm = () => {
     name: "",
     address: "",
     contact: "",
+<<<<<<< HEAD
     status: 0, 
+=======
+    status: 1,
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
   });
   const [loading, setLoading] = useState(false);
 
@@ -46,6 +50,10 @@ export const PublisherForm = () => {
         await PublisherService.Create(publisher);
         alert(`${entityName} saved successfully!`);
       }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
       navigate("/publishers", { state: { refresh: true } });
     } catch (err) {
       console.error(err);
@@ -56,6 +64,7 @@ export const PublisherForm = () => {
   };
 
   return (
+<<<<<<< HEAD
     <div 
       className="min-vh-100 py-5 d-flex align-items-center justify-content-center" 
       style={{ 
@@ -189,6 +198,64 @@ export const PublisherForm = () => {
             </div>
           </div>
         </div>
+=======
+    <div className="container mt-4">
+      <div className="card p-4" style={{ maxWidth: 500, margin: "auto" }}>
+        <h4 className="text-center mb-3">
+          {id ? "Edit Publisher" : "Add Publisher"}
+        </h4>
+
+        <form onSubmit={savePublisher}>
+          <input
+            name="name"
+            className="form-control mb-2"
+            placeholder="Name"
+            value={publisher.name}
+            onChange={handleInput}
+            required
+          />
+
+          <input
+            name="address"
+            className="form-control mb-2"
+            placeholder="Address"
+            value={publisher.address}
+            onChange={handleInput}
+          />
+
+          <input
+            name="contact"
+            className="form-control mb-2"
+            placeholder="Contact"
+            value={publisher.contact}
+            onChange={handleInput}
+          />
+
+          <select
+            name="status"
+            className="form-control mb-3"
+            value={publisher.status}
+            onChange={handleInput}
+          >
+            <option value={1}>Active</option>
+            <option value={0}>Inactive</option>
+          </select>
+
+          <div className="d-flex justify-content-between">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => navigate("/publishers")}
+              disabled={loading}
+            >
+              Back
+            </button>
+            <button className="btn btn-primary" disabled={loading}>
+              {loading ? "Saving..." : id ? "Update" : "Save"}
+            </button>
+          </div>
+        </form>
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
       </div>
     </div>
   );

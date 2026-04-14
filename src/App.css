@@ -1,6 +1,7 @@
 .primary-color {
     background-color: white;
 }
+<<<<<<< HEAD
 .nav-link.active {
     color: #0d6efd !important; /* Uses Bootstrap Primary Blue */
     font-weight: 600;
@@ -36,3 +37,5 @@ body {
     box-shadow: 0 4px 12px rgba(13, 110, 253, 0.15); /* Soft Blue Glow */
     transform: translateY(-1px);            /* Slight lift */
 }
+=======
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0

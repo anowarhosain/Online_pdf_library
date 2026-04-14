@@ -15,6 +15,7 @@ import { Authors } from './Components/Pages/Authors';
 import { AuthorForm } from './Components/Pages/AuthorForm';
 import { PublisherForm } from './Components/Pages/PublisherForm';
 import Publishers from './Components/Pages/Publishers';
+<<<<<<< HEAD
 import { ReadBook } from './Components/Pages/ReadBook';
 import { VerifyUser } from './Components/Pages/VerifyUser';
 import { Users } from "./Components/Pages/Users";
@@ -24,6 +25,8 @@ import { CategoryForm } from './Components/Pages/CategoryForm';
 import { Profile } from './Components/Pages/Profile';
 import { PaymentPage } from './Components/Pages/PaymentPage';
 
+=======
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
 
 function App() {
 
@@ -44,9 +47,13 @@ function App() {
           <Route path='/book-form' element={<BookForm />} />
           <Route path='/book-form/:id' element={<BookForm />} />
           <Route path="/book-details/:id" element={<BookDetails />} />
+<<<<<<< HEAD
           <Route path='/read-book/:id' element={<ReadBook />} />
           <Route path='/Login' element={<Login />} />
           <Route path='/verify-user/:token' element={<VerifyUser />} />
+=======
+          <Route path='/Login' element={<Login />} />
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
           <Route path='/Register' element={<Register />} />
           <Route path='/Logout' element={<Logout />} />
           <Route path="/authors" element={<Authors />} />
@@ -55,6 +62,7 @@ function App() {
           <Route path="/publishers" element={<Publishers />} />
          <Route path="/publishers/add" element={<PublisherForm />} />
           <Route path="/publishers/edit/:id" element={<PublisherForm />} />
+<<<<<<< HEAD
             <Route path="/users" element={<Users />} />
             <Route path="/users/edit/:id" element={<UserEditForm />} />
             <Route path="/categories" element={<Categories />} />
@@ -67,6 +75,8 @@ function App() {
   
   {/* This MUST match the navigate() path in Profile.tsx */}
   <Route path="/book-details/:id" element={<BookDetails />} />
+=======
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
         </Routes>
       </AuthProvider>
     </>

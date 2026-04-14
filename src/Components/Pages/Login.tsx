@@ -2,6 +2,7 @@ import { useContext, useEffect, useState, type ChangeEvent, type FormEvent } fro
 import type { LoginModel } from "../../Models/LoginModel";
 import { CommonService } from "../../Services/commonServices";
 import { AuthService } from "../../Services/authServices";
+<<<<<<< HEAD
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../Contexts/auth/authContext";
 
@@ -12,6 +13,23 @@ export const Login: React.FC = () => {
   const [refreshAuth, setRefreshAuth] = useState<boolean>(true);
 
   useEffect(() => {
+=======
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../Contexts/auth/authContext";
+
+
+export const Login: React.FC = () => {
+
+  const { state, dispatch } = useContext(AuthContext);
+
+  const navigate = useNavigate();
+
+
+  const [refreshAuth, setRefreshAuth] = useState<boolean>(true);
+
+  useEffect(() => {
+
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
     if (refreshAuth) {
       setRefreshAuth(false);
       dispatch({ type: "Refresh", data: null });
@@ -19,7 +37,12 @@ export const Login: React.FC = () => {
         navigate("/");
       }
     }
+<<<<<<< HEAD
   }, [refreshAuth, state.accessToken, dispatch, navigate]);
+=======
+
+  }, [refreshAuth]);
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
 
   const [form, setForm] = useState<LoginModel>({
     username: "",
@@ -28,11 +51,20 @@ export const Login: React.FC = () => {
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+<<<<<<< HEAD
     setForm(prev => ({ ...prev, [name]: value }));
+=======
+
+    setForm(prev => ({
+      ...prev,
+      [name]: value
+    }));
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+<<<<<<< HEAD
     if (CommonService.IsEmptyValueInForm(form, [])) {
       alert("Please Provide Valid Username and Password!");
       return;
@@ -176,6 +208,102 @@ export const Login: React.FC = () => {
 
           </div>
         </div>
+=======
+
+    console.log(form);
+    if (CommonService.IsEmptyValueInForm(form, [])) {
+
+      alert("Please Provide Valid Username and Password!");
+      return;
+
+    }
+
+
+    AuthService.Login(form).then((resp: any) => {
+
+
+      CommonService.SaveDataToSession({
+        ...resp.data,
+        username: form.username
+      });
+
+      dispatch({
+        type: "LoginSuccess",
+        data: {
+          accessToken: CommonService.GetUserToken(),
+          username: CommonService.GetSessionValByKey("username")
+        }
+      });
+
+      navigate("/");
+
+    })
+      .catch((error: any) => {
+        if (error.response) {
+          if (error.response.status === 401) {
+            alert("Invalid credentials");
+          } else {
+            alert(`Error: ${error.response.status} - ${error.response.data?.message || ""}`);
+          }
+        } else {
+          alert("Network error");
+        }
+      });
+  };
+
+  return (
+    <div className="container">
+      <div className="row justify-content-center align-items-center vh-100">
+
+        <div className="col-md-4">
+
+          <div className="card shadow">
+
+            <div className="card-body">
+
+              <h3 className="text-center mb-4">Login</h3>
+
+              <form onSubmit={handleSubmit}>
+
+                <div className="mb-3">
+                  <label className="form-label">Email</label>
+                  <input
+                    type="email"
+                    name="username"
+                    className="form-control"
+                    value={form.username}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="mb-3">
+                  <label className="form-label">Password</label>
+                  <input
+                    type="password"
+                    name="password"
+                    className="form-control"
+                    value={form.password}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="d-grid">
+                  <button className="btn btn-primary" type="submit">
+                    Login
+                  </button>
+                </div>
+
+              </form>
+
+            </div>
+
+          </div>
+
+        </div>
+
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
       </div>
     </div>
   );

@@ -1,6 +1,9 @@
 import axiosInstance from '../interceptor.ts';
 import type { BookModel } from '../Models/BookModel.ts';
+<<<<<<< HEAD
 import type { UserActionModel } from '../Models/UserActionModel.ts';
+=======
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
 import { CommonService } from './commonServices.ts';
 
 export const BookService = {
@@ -8,6 +11,7 @@ export const BookService = {
     return axiosInstance.post('Books/search', data);
   },
 
+<<<<<<< HEAD
   GetById: async (id: number, readMode: boolean): Promise<any> => {
     return axiosInstance.get(`Books/${id}?readMode=${readMode}`);
   },
@@ -18,6 +22,12 @@ export const BookService = {
   },
   // -----------------------
 
+=======
+  GetById: async (id: number): Promise<any> => {
+    return axiosInstance.get(`Books/${id}`);
+  },
+
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
   Create: async (data: BookModel): Promise<any> => {
     const formData = CommonService.buildFormData(data);
     return axiosInstance.post('Books', formData, {
@@ -34,6 +44,7 @@ export const BookService = {
 
   Delete: async (id: number): Promise<any> => {
     return axiosInstance.delete(`Books/${id}`);
+<<<<<<< HEAD
   },
 
   AddUserAction: async (data: UserActionModel): Promise<any> => {
@@ -45,4 +56,7 @@ export const BookService = {
   },
 
 
+=======
+  }
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
 };

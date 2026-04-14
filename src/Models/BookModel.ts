@@ -14,7 +14,10 @@ export interface BookModel {
   shortDescription?: string;
   details?: string;
   coverPhotoUrl?: string;
+<<<<<<< HEAD
   pdfUrl?: string;
+=======
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
   publishDate?: string;    
   registerDate: string;
   registeredBy: number;

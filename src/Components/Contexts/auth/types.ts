@@ -7,6 +7,10 @@ export type Actions =
 
 export interface State {
     accessToken: string | null,
+<<<<<<< HEAD
     username: string | null,
     role: string | null
+=======
+    username: string | null
+>>>>>>> 61738a237ed964749ec4f7086c0466185aadcdc0
 }
